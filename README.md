@@ -25,6 +25,9 @@ Real screens from the running system. Each one is published in its own repositor
 <td width="50%"><img src="docs/images/dictation-jira.png" alt="Dictation app turning speech into Jira notes"><br><sub><b>Voice at work.</b> Speech in Portuguese, Spanish or English turned into Jira notes (bananaphone).</sub></td>
 <td width="50%" align="center"><img src="docs/images/watch-face.jpg" width="300" alt="Wear OS watch face with weather and a day/night scene"><br><sub><b>Watch.</b> Wear OS face tied to real sun and weather; the same watch runs the voice client (aurora-sweep-watchface).</sub></td>
 </tr>
+<tr>
+<td colspan="2"><img src="docs/images/kitchen-photo-frame-4k.jpg" alt="Kitchen TV at native 4K: family photo, street camera picture-in-picture, solar and house data card"><br><sub><b>Kitchen photo frame.</b> A Hisense VIDAA TV at native 4K: the family album with place and "years ago" captions, the street camera as picture-in-picture (blurred here), and solar output, house load and today's curve in one card. It opens by itself when the TV is switched on; Home gives the normal smart TV back (skippy-tv).</sub></td>
+</tr>
 </table>
 
 ## What it is
@@ -143,6 +146,11 @@ These started as parts of Skippy and were extracted into standalone, documented 
   command.
 - **Failover that was proven by a real outage.** When the DNS/DHCP host went down, the watchdog on the other host
   declared it dead after 60 s and had emergency DHCP serving 17 clients 3 s later. Nobody had staged the test.
+- **Native 4K on a TV whose browser is capped at 1080p.** The TV's web engine renders pages at 1280x720 and
+  upscales, but its `<video>` element goes to the hardware video plane at full resolution. So the page never runs
+  on the TV: a headless Chromium renders it at 3840x2160 on a mini desktop, the iGPU encodes it as live HLS, and the
+  TV only plays video. It runs only while someone is watching, and a bridge over the TV's remote-control protocol
+  opens it each time the TV is switched on.
 - **Every scheduled job reports through one error path.** A lint over all n8n workflows checks that each one has
   the global error workflow and that every SSH step is followed by a check of its exit code or output marker.
   Zero findings is the expected result; anything else is a regression.
