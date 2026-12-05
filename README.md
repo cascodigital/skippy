@@ -26,6 +26,9 @@ Real screens from the running system. Each one is published in its own repositor
 <td width="50%" align="center"><img src="docs/images/watch-face.jpg" width="300" alt="Wear OS watch face with weather and a day/night scene"><br><sub><b>Watch.</b> Wear OS face tied to real sun and weather; the same watch runs the voice client (aurora-sweep-watchface).</sub></td>
 </tr>
 <tr>
+<td colspan="2"><img src="docs/images/home-live-strip.jpg" alt="House home page: live room lights, solar and grid power, weather with hourly and five-day forecast and an animated rain radar"><br><sub><b>House home page.</b> The live strip of the start page every browser in the house opens: solar, load and grid power, one tile per room (tap to switch its lights; the highlighted room is where the phone is), and weather with hourly and five-day forecasts, the house's own ensemble rain probability and an animated radar loop. Red items elsewhere on the page hand off to a focused agent session in one click (<a href="docs/layers/06-ai-operations.md#the-house-home-page-a-status-board-that-hands-work-to-the-agent">details</a>).</sub></td>
+</tr>
+<tr>
 <td colspan="2"><img src="docs/images/kitchen-photo-frame-4k.jpg" alt="Kitchen TV at native 4K: family photo, street camera picture-in-picture, solar and house data card"><br><sub><b>Kitchen photo frame.</b> A Hisense VIDAA TV at native 4K: the family album with place and "years ago" captions, the street camera as picture-in-picture (blurred here), and solar output, house load and today's curve in one card. It opens by itself when the TV is switched on; Home gives the normal smart TV back (skippy-tv).</sub></td>
 </tr>
 </table>
