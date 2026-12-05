@@ -33,6 +33,43 @@ flowchart LR
     E -->|"skill activation log"| CP
 ```
 
+## The house home page: a status board that hands work to the agent
+
+One static page is the start screen of every browser in the house. A generator on the main host rebuilds it
+every hour; the live parts go through a reverse proxy that exposes only a handful of fixed Home Assistant
+endpoints.
+
+- **Daily digest instead of e-mail.** Every automated e-mail from n8n is captured by a local SMTP sink and folded
+  into one daily digest page, with alerts grouped by subject and their error line.
+- **Alerts that close themselves.** Every hour a small CLI checks each "workflow failed" alert against the n8n
+  API. If the workflow's latest execution is a success newer than the alert, the alert is marked as recovered,
+  with that timestamp as evidence. Workflows that do not store successful runs are only closed when they are
+  active and have had no new error for six hours, and the note says exactly that. Alerts from outside n8n are
+  never closed automatically.
+- **One click hands the problem to the agent.** Every red item (digest alert, site down, failing health check,
+  cleanup candidate) has a button that opens the web terminal with a focused agent session. The item travels as
+  arguments; the agent checks live state, answers in three lines separating measurement from hypothesis, and may
+  mark an alert resolved only with measured evidence. A search with no matching site becomes a question to the
+  agent.
+- **Open items do not disappear overnight.** Unresolved alerts from previous days stay in a card above the
+  digest, and the day selector shows open/total instead of a fixed count.
+- **Live strip.** Tasks from the Home Assistant to-do list with a two-step "done", the day's calendar, current
+  weather with hourly and five-day forecasts, the rain probability from the house's own ensemble model, and an
+  animated radar loop.
+- **House now.** Solar output, house load and grid import/export, plus one tile per room showing lights on;
+  the room the phone is in (BLE presence) is highlighted. Tapping a room switches its lights. TV backlight
+  entities are excluded on purpose: they belong to the TV, not to the room.
+
+Decisions behind it:
+
+- The proxy builds every request body itself (a fixed template, a fixed service, IDs checked against a regular
+  expression), so the browser cannot choose an entity or a service. The Home Assistant token is dedicated to the
+  page and can be revoked on its own.
+- Values typed into the terminal on the agent's behalf are reduced to a safe character set; free text travels
+  base64-encoded.
+- The marks live in a separate file. The digest HTML is never rewritten, so a wrong mark is undone by deleting one
+  line.
+
 ## Decisions
 
 - **One skill engine, one source.** The dispatcher used to be copied into three shell rc files, and the copies had

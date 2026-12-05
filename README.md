@@ -151,6 +151,10 @@ These started as parts of Skippy and were extracted into standalone, documented 
   on the TV: a headless Chromium renders it at 3840x2160 on a mini desktop, the iGPU encodes it as live HLS, and the
   TV only plays video. It runs only while someone is watching, and a bridge over the TV's remote-control protocol
   opens it each time the TV is switched on.
+- **Alerts that close themselves; the rest go to the agent in one click.** The daily digest checks each failed-job
+  alert against the scheduler's API every hour and closes it when a newer successful run proves it recovered.
+  Everything still red carries a button that opens a focused agent session on that item, which may close it only
+  with measured evidence. See [the home page section](docs/layers/06-ai-operations.md#the-house-home-page-a-status-board-that-hands-work-to-the-agent).
 - **Every scheduled job reports through one error path.** A lint over all n8n workflows checks that each one has
   the global error workflow and that every SSH step is followed by a check of its exit code or output marker.
   Zero findings is the expected result; anything else is a regression.
