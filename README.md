@@ -15,14 +15,14 @@ Real screens from the running system. Each one is published in its own repositor
 <table>
 <tr>
 <td width="50%"><img src="docs/images/container-galaxy.jpg" alt="Containers on both hosts rendered as a galaxy with live telemetry"><br><sub><b>Containers.</b> Both hosts rendered as a galaxy with live CPU, memory and restart state (kittlerverse).</sub></td>
-<td width="50%"><img src="docs/images/tv-home.jpg" alt="Android TV home screen with house sensors, camera, lights and media"><br><sub><b>TV.</b> Android TV home screen with sensors, a live camera, light controls and the next episode (skippy-tv).</sub></td>
+<td width="50%"><img src="docs/images/tv-home.jpg" alt="Android TV home screen with house sensors, camera, lights and media"><br><sub><b>TV.</b> Android TV home screen with live climate, street camera, solar energy and Plex cards; each card opens its own page (skippy-tv).</sub></td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/images/cockpit-audit.jpg" alt="Session archive with a daily audit dashboard"><br><sub><b>AI operations.</b> Archive of every agent session across machines, with the nightly audit (cockpit).</sub></td>
-<td width="50%"><img src="docs/images/kitchen-display.jpg" alt="Kitchen TV showing album art and a recipe overlay"><br><sub><b>Automation.</b> Kitchen TV that switches to album art and a recipe when music starts (kitchen-cast).</sub></td>
+<td width="50%"><img src="docs/images/groupie-now-playing.jpg" alt="Now playing screen with the band photo, play count and colour wash"><br><sub><b>Music.</b> Now playing screen for the TV: the album mosaic dives into the artist when a song starts, with real facts from open data (groupie).</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/dictation-jira.png" alt="Dictation app turning speech into Jira notes"><br><sub><b>Voice at work.</b> Speech in Portuguese, Spanish or English turned into Jira notes (bananaphone).</sub></td>
+<td width="50%"><img src="docs/images/dictation-jira.png" alt="Dictation app turning speech into Jira notes"><br><sub><b>Voice at work.</b> Speech in Portuguese, Spanish or English turned into polished text and Jira notes, with a language coach (bananaphone 4).</sub></td>
 <td width="50%" align="center"><img src="docs/images/watch-face.jpg" width="300" alt="Wear OS watch face with weather and a day/night scene"><br><sub><b>Watch.</b> Wear OS face tied to real sun and weather; the same watch runs the voice client (aurora-sweep-watchface).</sub></td>
 </tr>
 <tr>
@@ -127,8 +127,9 @@ These started as parts of Skippy and were extracted into standalone, documented 
 | [cockpit](https://github.com/cascodigital/cockpit) | AI operations | Collects Claude Code, Codex and Gemini CLI session logs from several machines, indexes them for hybrid search, writes a nightly audit and distills memory files that are injected into the next session. |
 | [whatsapp-mcp-server](https://github.com/cascodigital/whatsapp-mcp-server) | AI operations | Local WhatsApp message collector plus an MCP server, so agents can search and send messages without a cloud component. |
 | [rolo](https://github.com/cascodigital/rolo) | AI operations | Turns a listening history into a taste profile and a deterministic validator that checks every claim an AI makes while building a playlist. |
-| [kitchen-cast](https://github.com/cascodigital/kitchen-cast) | Automation | Home Assistant + Chromecast build: a kitchen TV that switches from photo frame to album art and a recipe overlay when music starts, with an AI worker building the playlist. |
-| [skippy-tv](https://github.com/cascodigital/skippy-tv) | Automation / UI | Android TV home screen with live Home Assistant and Plex cards, a low-latency camera view and light controls. |
+| [groupie](https://github.com/cascodigital/groupie) | Automation / UI | Zune-inspired now playing screen for the TV: album mosaic that dives into the artist when a song starts, artist photos and live facts from open data. One HTML page. |
+| [kitchen-cast](https://github.com/cascodigital/kitchen-cast) | Automation | Home Assistant + Chromecast kitchen display that switches from photo frame to album art when music starts. |
+| [skippy-tv](https://github.com/cascodigital/skippy-tv) | Automation / UI | Android TV, Fire TV and Hisense VIDAA home screen with live Home Assistant and Plex cards, solar energy and weather pages, a low-latency camera view and light controls. |
 | [subtitle-auto-translator](https://github.com/cascodigital/subtitle-auto-translator) | Containers | Nightly batch job that extracts and translates subtitles for a media library, with a self-hosted fallback translator. One of the jobs the absence-of-signal watchdog tracks. |
 | [hardmob-monitor](https://github.com/cascodigital/hardmob-monitor) | Containers | Small two-container service that turns a forum with no RSS into a token-protected feed. |
 | [bananaphone](https://github.com/cascodigital/bananaphone) | AI operations | Desktop dictation that turns speech in three languages into polished text and Jira notes, with a language coach. |
