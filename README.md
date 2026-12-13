@@ -15,7 +15,7 @@ Real screens from the running system. Each one is published in its own repositor
 <table>
 <tr>
 <td width="50%"><img src="docs/images/container-galaxy.jpg" alt="Containers on both hosts rendered as a galaxy with live telemetry"><br><sub><b>Containers.</b> Both hosts rendered as a galaxy with live CPU, memory and restart state (kittlerverse).</sub></td>
-<td width="50%"><img src="docs/images/tv-home.jpg" alt="Android TV home screen with house sensors, camera, lights and media"><br><sub><b>TV.</b> Android TV home screen with live climate, street camera, solar energy and Plex cards; each card opens its own page (skippy-tv).</sub></td>
+<td width="50%"><img src="docs/images/tv-home.jpg" alt="Skippy Central: Plex and YouTube home on the TV"><br><sub><b>TV.</b> Skippy Central: Plex and YouTube in one launcher, with a House screen for camera, solar power, lights and doors (skippy-tv 2.0).</sub></td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/images/cockpit-audit.jpg" alt="Session archive with a daily audit dashboard"><br><sub><b>AI operations.</b> Archive of every agent session across machines, with the nightly audit (cockpit).</sub></td>
@@ -129,7 +129,7 @@ These started as parts of Skippy and were extracted into standalone, documented 
 | [rolo](https://github.com/cascodigital/rolo) | AI operations | Turns a listening history into a taste profile and a deterministic validator that checks every claim an AI makes while building a playlist. |
 | [groupie](https://github.com/cascodigital/groupie) | Automation / UI | Zune-inspired now playing screen for the TV: album mosaic that dives into the artist when a song starts, artist photos and live facts from open data. One HTML page. |
 | [kitchen-cast](https://github.com/cascodigital/kitchen-cast) | Automation | Home Assistant + Chromecast kitchen display that switches from photo frame to album art when music starts. |
-| [skippy-tv](https://github.com/cascodigital/skippy-tv) | Automation / UI | Android TV, Fire TV and Hisense VIDAA home screen with live Home Assistant and Plex cards, solar energy and weather pages, a low-latency camera view and light controls. |
+| [skippy-tv](https://github.com/cascodigital/skippy-tv) | Automation / UI | TV launcher that browses Plex and YouTube in one place, with a House screen from Home Assistant, a low-latency camera view and light controls; classic starship-bridge home for Fire TV and Hisense VIDAA. |
 | [subtitle-auto-translator](https://github.com/cascodigital/subtitle-auto-translator) | Containers | Nightly batch job that extracts and translates subtitles for a media library, with a self-hosted fallback translator. One of the jobs the absence-of-signal watchdog tracks. |
 | [hardmob-monitor](https://github.com/cascodigital/hardmob-monitor) | Containers | Small two-container service that turns a forum with no RSS into a token-protected feed. |
 | [bananaphone](https://github.com/cascodigital/bananaphone) | AI operations | Desktop dictation that turns speech in three languages into polished text and Jira notes, with a language coach. |
