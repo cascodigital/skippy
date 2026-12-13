@@ -31,6 +31,9 @@ Real screens from the running system. Each one is published in its own repositor
 <tr>
 <td colspan="2"><img src="docs/images/kitchen-photo-frame-4k.jpg" alt="Kitchen TV at native 4K: family photo, street camera picture-in-picture, solar and house data card"><br><sub><b>Kitchen photo frame.</b> A Hisense VIDAA TV at native 4K: the family album with place and "years ago" captions, the street camera as picture-in-picture (blurred here), and solar output, house load and today's curve in one card. It opens by itself when the TV is switched on; Home gives the normal smart TV back (skippy-tv).</sub></td>
 </tr>
+<tr>
+<td colspan="2"><img src="docs/images/travel-photo-map.jpg" alt="Travel photo map: clusters of photos over Europe, and the same map zoomed into the streets of one city"><br><sub><b>Travel photo map.</b> Every published photo from past trips on one map, grouped into clusters that show a thumbnail, a count and a place name. Clicking a cluster flies into it and the labels step down a level on their own (destination, city, street); the gallery under the map shows only what is on screen, and album pages add one-tap filters per day. Positions come from the phone's GPS samples, matched to each photo by time.</sub></td>
+</tr>
 </table>
 
 ## What it is
@@ -163,6 +166,12 @@ These started as parts of Skippy and were extracted into standalone, documented 
   Zero findings is the expected result; anything else is a regression.
 
 The rules behind these are collected in [docs/engineering-principles.md](docs/engineering-principles.md).
+
+- **Labels that know where you are.** The travel photo map picks each cluster's label from what the whole screen
+  is showing: when everything visible belongs to one destination it switches to cities, and when it is one city it
+  switches to streets. One click is always one step closer, with no level picker. Photos without their own GPS
+  inherit the nearest location sample from the same day (within six hours); days with no samples stay off the map
+  instead of being guessed.
 
 ## Case studies
 
